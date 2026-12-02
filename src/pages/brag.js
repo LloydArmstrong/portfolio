@@ -32,11 +32,17 @@ const MONTHS = [
 ];
 
 const StyledMain = styled.main`
-  max-width: 1000px;
+  max-width: 1300px;
   counter-reset: section;
 
   & > section {
     padding: 40px 0;
+  }
+
+  /* Highlights use the full width; the timeline keeps a readable line length */
+  & > .timeline {
+    max-width: 700px;
+    margin-left: 0;
   }
 
   & > header {
@@ -48,55 +54,140 @@ const StyledMain = styled.main`
       color: var(--slate);
     }
   }
+
+  .body {
+    color: var(--slate);
+    font-size: var(--fz-lg);
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    ul {
+      ${({ theme }) => theme.mixins.fancyList};
+    }
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+
+    span {
+      padding: 4px 10px;
+      border: 1px solid var(--lightest-navy);
+      border-radius: var(--border-radius);
+      color: var(--light-slate);
+      font-family: var(--font-mono);
+      font-size: var(--fz-xxs);
+    }
+  }
+
+  .when {
+    color: var(--light-slate);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xxs);
+  }
 `;
 
-const StyledThemeGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-
-  .theme {
-    padding: 1.5rem 1.75rem;
+const StyledHighlights = styled.div`
+  .key {
+    position: relative;
+    margin-bottom: 60px;
+    padding: 40px 45px;
+    border: 1px solid var(--green);
     border-radius: var(--border-radius);
     background-color: var(--light-navy);
     box-shadow: 0 10px 30px -15px var(--navy-shadow);
 
-    h3 {
-      margin: 0 0 15px;
-      color: var(--green);
-      font-family: var(--font-mono);
+    @media (max-width: 768px) {
+      padding: 35px 25px 25px;
+    }
+
+    .when {
+      margin: 0 0 12px;
+    }
+
+    /* Same green-block, navy-text language as the timeline year */
+    .sticker {
+      position: absolute;
+      top: -16px;
+      right: 30px;
+      padding: 8px 14px;
+      border-radius: var(--border-radius);
+      background-color: var(--green);
+      box-shadow: 0 10px 20px -10px var(--navy-shadow);
+      color: var(--navy);
       font-size: var(--fz-sm);
-      font-weight: 400;
-    }
+      font-weight: 700;
+      transform: rotate(4deg);
 
-    ul {
-      ${({ theme }) => theme.mixins.resetList};
-    }
-
-    li {
-      margin-bottom: 14px;
-      &:last-child {
-        margin-bottom: 0;
+      @media (max-width: 768px) {
+        right: 15px;
       }
     }
 
+    h3 {
+      margin: 0 0 15px;
+      color: var(--lightest-slate);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+    }
+
+    .impact {
+      margin: 0 0 15px;
+      color: var(--lightest-slate);
+      font-size: var(--fz-xl);
+    }
+
+    .impact,
+    .body {
+      max-width: 700px;
+    }
+  }
+
+  .group + .group {
+    margin-top: 50px;
+  }
+
+  .group h3 {
+    margin: 0 0 20px;
+    color: var(--lightest-slate);
+    font-size: var(--fz-xxl);
+  }
+
+  ul {
+    ${({ theme }) => theme.mixins.resetList};
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border-radius: var(--border-radius);
+    background-color: var(--light-navy);
+    box-shadow: 0 10px 30px -15px var(--navy-shadow);
+
     .title {
       color: var(--lightest-slate);
-      font-size: var(--fz-lg);
+      font-size: var(--fz-xl);
       font-weight: 600;
       line-height: 1.3;
     }
 
     .impact {
-      margin-top: 4px;
+      margin-top: 8px;
       color: var(--slate);
       font-size: var(--fz-md);
     }
 
     .when {
-      color: var(--light-slate);
-      font-family: var(--font-mono);
-      font-size: var(--fz-xxs);
+      margin-top: auto;
+      padding-top: 20px;
     }
   }
 `;
@@ -133,22 +224,29 @@ const StyledFilters = styled.div`
 `;
 
 const StyledTimeline = styled.div`
+  /* Year text takes the page colour, so it reads as cut out of the green block */
   .year {
-    margin: 50px 0 10px;
-    color: var(--lightest-slate);
-    font-size: clamp(24px, 4vw, var(--fz-heading));
+    display: inline-block;
+    margin: 60px 0 30px;
+    padding: 0.08em 0.14em 0 0.1em;
+    background-color: var(--green);
+    color: var(--navy);
+    font-size: clamp(80px, 18vw, 180px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
   }
 
   .month {
     position: relative;
-    padding: 0 0 10px 30px;
+    padding: 0 0 20px 30px;
     border-left: 2px solid var(--lightest-navy);
 
     &::before {
       content: '';
       position: absolute;
       left: -7px;
-      top: 6px;
+      top: 18px;
       width: 12px;
       height: 12px;
       border-radius: 50%;
@@ -156,16 +254,35 @@ const StyledTimeline = styled.div`
     }
 
     h4 {
-      margin: 0 0 15px;
+      display: inline-block;
+      margin: 0 0 20px;
+      padding: 4px 14px;
+      border-radius: var(--border-radius);
+      background-color: var(--green-tint);
       color: var(--green);
-      font-family: var(--font-mono);
-      font-size: var(--fz-sm);
-      font-weight: 400;
+      font-size: clamp(24px, 4vw, var(--fz-heading));
+      font-weight: 600;
+      line-height: 1.2;
     }
   }
 
   article {
     margin-bottom: 30px;
+
+    &.highlight {
+      padding: 30px 35px;
+      border-radius: var(--border-radius);
+      background-color: var(--light-navy);
+      box-shadow: 0 10px 30px -15px var(--navy-shadow);
+
+      @media (max-width: 768px) {
+        padding: 20px;
+      }
+
+      h5 {
+        font-size: clamp(22px, 3vw, 28px);
+      }
+    }
 
     h5 {
       margin: 0;
@@ -185,38 +302,11 @@ const StyledTimeline = styled.div`
       color: var(--light-slate);
       font-family: var(--font-mono);
       font-size: var(--fz-xxs);
-
-      .sep {
-        margin: 0 6px;
-      }
     }
 
     .impact {
       margin: 0 0 8px;
       color: var(--lightest-slate);
-    }
-
-    .body {
-      color: var(--slate);
-      font-size: var(--fz-lg);
-
-      p {
-        margin: 0 0 10px;
-      }
-
-      ul {
-        ${({ theme }) => theme.mixins.fancyList};
-      }
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: 8px;
-      color: var(--green);
-      font-family: var(--font-mono);
-      font-size: var(--fz-xxs);
     }
   }
 
@@ -233,9 +323,12 @@ const monthLabel = date => {
 const BragPage = ({ location, data }) => {
   const entries = data.allMarkdownRemark.nodes.map(n => ({
     ...n.frontmatter,
+    highlight: n.frontmatter.highlight || n.frontmatter.key_highlight,
     html: n.html,
     id: n.id,
   }));
+  // Only one entry gets the feature tile: the most recent with key_highlight: true.
+  const keyHighlight = entries.find(e => e.key_highlight);
   const [skill, setSkill] = useState(null);
 
   const allSkills = useMemo(() => {
@@ -247,13 +340,13 @@ const BragPage = ({ location, data }) => {
   const highlightsByTheme = useMemo(() => {
     const groups = {};
     entries
-      .filter(e => e.highlight)
+      .filter(e => e.highlight && e !== keyHighlight)
       .forEach(e => {
         const t = THEMES.includes(e.theme) ? e.theme : 'Other';
         (groups[t] = groups[t] || []).push(e);
       });
     return [...THEMES, 'Other'].filter(t => groups[t]).map(t => [t, groups[t]]);
-  }, [entries]);
+  }, [entries, keyHighlight]);
 
   const timeline = useMemo(() => {
     const filtered = skill ? entries.filter(e => (e.skills || []).includes(skill)) : entries;
@@ -269,7 +362,7 @@ const BragPage = ({ location, data }) => {
       }
       let month = year.months.find(x => x.month === m);
       if (!month) {
-        month = { month: m, label: monthLabel(e.date), items: [] };
+        month = { month: m, label: MONTHS[m], items: [] };
         year.months.push(month);
       }
       month.items.push(e);
@@ -290,32 +383,48 @@ const BragPage = ({ location, data }) => {
           </p>
         </header>
 
-        {highlightsByTheme.length > 0 && (
+        {(keyHighlight || highlightsByTheme.length > 0) && (
           <section>
             <h2 className="numbered-heading">Highlights</h2>
-            <StyledThemeGrid>
+            <StyledHighlights>
+              {keyHighlight && (
+                <article className="key">
+                  <span className="sticker">Highlight of the Year</span>
+                  <p className="when">
+                    {monthLabel(keyHighlight.date)}
+                    {keyHighlight.theme && ` / ${keyHighlight.theme}`}
+                  </p>
+                  <h3>{keyHighlight.title}</h3>
+                  {keyHighlight.impact && <p className="impact">{keyHighlight.impact}</p>}
+                  <div className="body" dangerouslySetInnerHTML={{ __html: keyHighlight.html }} />
+                  {keyHighlight.skills?.length > 0 && (
+                    <div className="skills">
+                      {keyHighlight.skills.map(s => (
+                        <span key={s}>{s}</span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              )}
               {highlightsByTheme.map(([theme, items]) => (
-                <div className="theme" key={theme}>
+                <div className="group" key={theme}>
                   <h3>{theme}</h3>
                   <ul>
                     {items.map(e => (
                       <li key={e.id}>
                         <div className="title">{e.title}</div>
                         {e.impact && <div className="impact">{e.impact}</div>}
-                        <div className="when">
-                          {monthLabel(e.date)}
-                          {e.company ? ` · ${e.company}` : ''}
-                        </div>
+                        <div className="when">{monthLabel(e.date)}</div>
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
-            </StyledThemeGrid>
+            </StyledHighlights>
           </section>
         )}
 
-        <section>
+        <section className="timeline">
           <h2 className="numbered-heading">Timeline</h2>
 
           {allSkills.length > 0 && (
@@ -349,7 +458,7 @@ const BragPage = ({ location, data }) => {
                   <div className="month" key={m.month}>
                     <h4>{m.label}</h4>
                     {m.items.map(e => (
-                      <article key={e.id}>
+                      <article key={e.id} className={e.highlight ? 'highlight' : undefined}>
                         <h5>
                           {e.title}
                           {e.highlight && (
@@ -358,14 +467,7 @@ const BragPage = ({ location, data }) => {
                             </span>
                           )}
                         </h5>
-                        <div className="meta">
-                          {[e.company, e.theme].filter(Boolean).map((x, i) => (
-                            <span key={x}>
-                              {i > 0 && <span className="sep">/</span>}
-                              {x}
-                            </span>
-                          ))}
-                        </div>
+                        {e.theme && <div className="meta">{e.theme}</div>}
                         {e.impact && <p className="impact">{e.impact}</p>}
                         <div className="body" dangerouslySetInnerHTML={{ __html: e.html }} />
                         {e.skills?.length > 0 && (
@@ -423,9 +525,9 @@ export const pageQuery = graphql`
           title
           impact
           theme
-          company
           skills
           highlight
+          key_highlight
         }
       }
     }
