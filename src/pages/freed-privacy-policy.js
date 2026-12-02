@@ -255,14 +255,12 @@ const FreedPrivacyPolicy = ({ location }) => (
             <strong>Data on your phone:</strong> until you delete it in the app or remove the app.
           </li>
           <li>
-            <strong>Your backup:</strong> until you delete your account in the app or ask us to
-            delete it.
+            <strong>Your backup:</strong> until you delete your account in the app. If you ask us by
+            email instead, see <a href="#delete-your-account">Delete your account</a> below.
           </li>
           <li>
-            <strong>Your sign-in details:</strong> until you ask us to delete them. Deleting your
-            account in the app removes everything on your phone and your backup, but it does not yet
-            remove your sign-in details. To remove those, email <Mail /> from the address you signed
-            in with. We will delete them within one month.
+            <strong>Your sign-in details:</strong> until you delete your account, in the app or by
+            emailing us.
           </li>
           <li>
             <strong>Random IDs with no account:</strong> these hold nothing about you. We may delete
@@ -331,6 +329,59 @@ const FreedPrivacyPolicy = ({ location }) => (
         </p>
       </section>
 
+      <section id="delete-your-account">
+        <h2>Delete your account</h2>
+        <p>
+          You can delete your FREED account and everything linked to it at any time. You don&apos;t
+          need to give a reason.
+        </p>
+
+        <h3>In the app</h3>
+        <p>
+          Open FREED, go to <strong>Me &gt; Privacy &amp; data</strong>, tap{' '}
+          <strong>Delete my account</strong> and confirm. Your account is deleted straight away. You
+          need an internet connection for this. If FREED can&apos;t reach our server, nothing is
+          deleted and you can try again.
+        </p>
+
+        <h3>Without the app</h3>
+        <p>
+          If you no longer have FREED, email <Mail /> from the email address you signed in with and
+          ask us to delete your account. We will delete it within one month and reply to confirm. We
+          only act on requests sent from the address on the account, so nobody else can delete it.
+          If you signed in with Apple and hid your email, we can&apos;t match your address to your
+          account, so please delete it in the app instead.
+        </p>
+
+        <h3>What we delete</h3>
+        <ul>
+          <li>
+            Your account and sign-in details: your email address and any Apple or Google sign-in
+            linked to it.
+          </li>
+          <li>The random value stored against your account that your backup needs.</li>
+          <li>Your encrypted backup, if you turned backup on.</li>
+          <li>
+            Everything FREED has stored on your phone, if you delete in the app. Removing the app
+            deletes this too.
+          </li>
+        </ul>
+
+        <h3>What we keep</h3>
+        <ul>
+          <li>
+            If you ask by email, your encrypted backup stays on our server, because it is stored
+            without your name and we can&apos;t tell which one is yours. Once your account is
+            deleted, your recovery code can no longer open it, and neither can we.
+          </li>
+          <li>
+            Our hosting provider keeps routine backups of our database for up to 30 days. Your
+            sign-in details may stay in those until they are overwritten.
+          </li>
+          <li>Technical logs are kept for a short time by our providers, then deleted.</li>
+        </ul>
+      </section>
+
       <section className="contact">
         <h2>Contact</h2>
         <p>
@@ -349,6 +400,8 @@ FreedPrivacyPolicy.propTypes = {
 
 export default FreedPrivacyPolicy;
 
+// No Head.propTypes: Gatsby strips Head from the page bundle, so the assignment would throw.
+/* eslint-disable react/prop-types */
 export const Head = ({ location }) => (
   <Seo
     title="FREED Privacy Policy"
@@ -356,7 +409,4 @@ export const Head = ({ location }) => (
     pathname={location.pathname}
   />
 );
-
-Head.propTypes = {
-  location: PropTypes.object.isRequired,
-};
+/* eslint-enable react/prop-types */

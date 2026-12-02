@@ -91,14 +91,12 @@ const PostTemplate = ({ data, location }) => {
 
 export default PostTemplate;
 
+// No Head.propTypes: Gatsby strips Head from the page bundle, so the assignment would throw.
+/* eslint-disable react/prop-types */
 export const Head = ({ data, location }) => (
   <Seo title={data.markdownRemark.frontmatter.title} pathname={location.pathname} />
 );
-
-Head.propTypes = {
-  data: PropTypes.object.isRequired,
-  location: PropTypes.object.isRequired,
-};
+/* eslint-enable react/prop-types */
 
 PostTemplate.propTypes = {
   data: PropTypes.object,

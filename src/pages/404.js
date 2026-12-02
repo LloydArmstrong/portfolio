@@ -71,8 +71,7 @@ NotFoundPage.propTypes = {
 
 export default NotFoundPage;
 
+// No Head.propTypes: Gatsby strips Head from the page bundle, so the assignment would throw.
+/* eslint-disable react/prop-types */
 export const Head = ({ location }) => <Seo title="Page Not Found" pathname={location.pathname} />;
-
-Head.propTypes = {
-  location: PropTypes.object.isRequired,
-};
+/* eslint-enable react/prop-types */
