@@ -100,14 +100,12 @@ const TagTemplate = ({ pageContext, data, location }) => {
 
 export default TagTemplate;
 
+// No Head.propTypes: Gatsby strips Head from the page bundle, so the assignment would throw.
+/* eslint-disable react/prop-types */
 export const Head = ({ pageContext, location }) => (
   <Seo title={`Tagged: #${pageContext.tag}`} pathname={location.pathname} />
 );
-
-Head.propTypes = {
-  pageContext: PropTypes.object.isRequired,
-  location: PropTypes.object.isRequired,
-};
+/* eslint-enable react/prop-types */
 
 TagTemplate.propTypes = {
   pageContext: PropTypes.shape({

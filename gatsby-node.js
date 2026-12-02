@@ -22,6 +22,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       company: String
       skills: [String]
       highlight: Boolean
+      key_highlight: Boolean
     }
     type MarkdownRemark implements Node {
       frontmatter: MarkdownRemarkFrontmatter

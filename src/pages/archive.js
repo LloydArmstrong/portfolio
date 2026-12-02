@@ -221,11 +221,10 @@ ArchivePage.propTypes = {
 
 export default ArchivePage;
 
+// No Head.propTypes: Gatsby strips Head from the page bundle, so the assignment would throw.
+/* eslint-disable react/prop-types */
 export const Head = ({ location }) => <Seo title="Archive" pathname={location.pathname} />;
-
-Head.propTypes = {
-  location: PropTypes.object.isRequired,
-};
+/* eslint-enable react/prop-types */
 
 export const pageQuery = graphql`
   {
